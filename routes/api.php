@@ -11,6 +11,7 @@ use App\Http\Controllers\API\SliderController;
 use App\Http\Controllers\API\SettingController;
 use App\Http\Controllers\API\ReviewController;
 use App\Http\Controllers\API\SocialController;
+use App\Http\Controllers\API\ContactController;
 use App\Http\Controllers\CommonController;
 /*
 |--------------------------------------------------------------------------
@@ -39,6 +40,7 @@ Route::prefix('common')->controller(CommonController::class)->group(function () 
 
 
 Route::middleware('check.api')->group(function () {
+    Route::post('contact', [ContactController::class, 'store']);
     Route::get('galleries', [GalleryController::class, 'galleries']);
     Route::get('about-us', [AboutController::class, 'AboutUs']);
     Route::get('services', [ServicesController::class, 'services']);
