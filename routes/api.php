@@ -42,4 +42,5 @@ Route::middleware('check.api')->group(function () {
     Route::get('videos', [VideoController::class, 'videos']);
     Route::get('blogs', [BlogController::class, 'blogs']);
     Route::get('blog/{slug}', [BlogController::class, 'blogDetails']);
+    Route::get('sliders', [SliderController::class, 'sliders']);
 });
