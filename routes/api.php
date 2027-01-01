@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\GalleryController;
 use App\Http\Controllers\API\AboutController;
 use App\Http\Controllers\API\ServicesController;
+use App\Http\Controllers\API\VideoController;
 use App\Http\Controllers\CommonController;
 /*
 |--------------------------------------------------------------------------
@@ -37,4 +38,5 @@ Route::middleware('check.api')->group(function () {
     Route::get('about-us', [AboutController::class, 'AboutUs']);
     Route::get('services', [ServicesController::class, 'services']);
     Route::get('service/{slug}', [ServicesController::class, 'serviceDetails']);
+    Route::get('videos', [VideoController::class, 'videos']);
 });
