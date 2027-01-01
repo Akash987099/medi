@@ -6,6 +6,7 @@ use App\Http\Controllers\API\GalleryController;
 use App\Http\Controllers\API\AboutController;
 use App\Http\Controllers\API\ServicesController;
 use App\Http\Controllers\API\VideoController;
+use App\Http\Controllers\API\BlogController;
 use App\Http\Controllers\CommonController;
 /*
 |--------------------------------------------------------------------------
@@ -39,4 +40,6 @@ Route::middleware('check.api')->group(function () {
     Route::get('services', [ServicesController::class, 'services']);
     Route::get('service/{slug}', [ServicesController::class, 'serviceDetails']);
     Route::get('videos', [VideoController::class, 'videos']);
+    Route::get('blogs', [BlogController::class, 'blogs']);
+    Route::get('blog/{slug}', [BlogController::class, 'blogDetails']);
 });
