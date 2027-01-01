@@ -8,6 +8,7 @@ use App\Http\Controllers\API\ServicesController;
 use App\Http\Controllers\API\VideoController;
 use App\Http\Controllers\API\BlogController;
 use App\Http\Controllers\API\SliderController;
+use App\Http\Controllers\API\SettingController;
 use App\Http\Controllers\CommonController;
 /*
 |--------------------------------------------------------------------------
@@ -44,4 +45,5 @@ Route::middleware('check.api')->group(function () {
     Route::get('blogs', [BlogController::class, 'blogs']);
     Route::get('blog/{slug}', [BlogController::class, 'blogDetails']);
     Route::get('sliders', [SliderController::class, 'sliders']);
+    Route::get('setting', [SettingController::class, 'setting']);
 });
