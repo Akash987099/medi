@@ -10,6 +10,7 @@ use App\Http\Controllers\API\BlogController;
 use App\Http\Controllers\API\SliderController;
 use App\Http\Controllers\API\SettingController;
 use App\Http\Controllers\API\ReviewController;
+use App\Http\Controllers\API\SocialController;
 use App\Http\Controllers\CommonController;
 /*
 |--------------------------------------------------------------------------
@@ -48,4 +49,5 @@ Route::middleware('check.api')->group(function () {
     Route::get('sliders', [SliderController::class, 'sliders']);
     Route::get('setting', [SettingController::class, 'setting']);
     Route::get('reviews', [ReviewController::class, 'reviews']);
+    Route::get('socials', [SocialController::class, 'socials']);
 });
