@@ -36,5 +36,5 @@ Route::middleware('check.api')->group(function () {
     Route::get('galleries', [GalleryController::class, 'galleries']);
     Route::get('about-us', [AboutController::class, 'AboutUs']);
     Route::get('services', [ServicesController::class, 'services']);
-    Route::get('service/{id}', [ServicesController::class, 'serviceDetails']);
+    Route::get('service/{slug}', [ServicesController::class, 'serviceDetails']);
 });
