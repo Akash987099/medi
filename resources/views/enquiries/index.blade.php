@@ -58,6 +58,7 @@
                 <strong>{{ $entry->subject ?: 'General enquiry' }}</strong>
                 @if($isAdmin)
                   <small>To {{ $entry->user?->name ?? 'Unavailable account' }}</small>
+                  <small>{{ $entry->source_domain ?? 'Domain not recorded' }}</small>
                 @endif
               </span>
               <time datetime="{{ $entry->created_at?->toIso8601String() }}">{{ $entry->created_at?->format('d M Y, h:i A T') }}</time>

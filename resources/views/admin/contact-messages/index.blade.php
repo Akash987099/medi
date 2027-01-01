@@ -25,7 +25,7 @@
         <div>
           <p class="eyebrow">Website enquiries</p>
           <h1 id="contact-messages-title">Contact messages</h1>
-          <p class="page-subtitle">Review website enquiries and follow up with people who contacted MediCare.</p>
+          <p class="page-subtitle">Messages from MediCare and client websites.</p>
         </div>
       </section>
 
@@ -48,7 +48,7 @@
           </div>
           <form class="registration-filter" method="GET" action="{{ route('admin.contact-messages.index') }}">
             <label class="sr-only" for="contact-message-search">Search contact messages</label>
-            <input id="contact-message-search" type="search" name="q" value="{{ $filters['q'] }}" maxlength="120" placeholder="Name, email, subject or message">
+            <input id="contact-message-search" type="search" name="q" value="{{ $filters['q'] }}" maxlength="120" placeholder="Sender, client, domain or message">
             <label class="sr-only" for="contact-message-status">Filter by status</label>
             <select id="contact-message-status" name="status">
               <option value="all" @selected($filters['status'] === 'all')>All statuses</option>
@@ -68,6 +68,7 @@
             <thead>
               <tr>
                 <th scope="col">Sender</th>
+                <th scope="col">Website / Client</th>
                 <th scope="col">Subject and message</th>
                 <th scope="col">Status</th>
                 <th scope="col">Received</th>
@@ -84,15 +85,23 @@
                       <a class="registration-contact-link" href="tel:{{ $contactMessage->phone }}">{{ $contactMessage->phone }}</a>
                     @endif
                   </td>
+                  <td class="contact-source">
+                    @if ($contactMessage->source === 'client')
+                      <strong>{{ $contactMessage->client_name ?? 'Unavailable client' }}</strong>
+                      <span class="registration-contact-link">{{ $contactMessage->source_domain ?? 'Domain not recorded' }}</span>
+                    @else
+                      <strong>MediCare website</strong>
+                    @endif
+                  </td>
                   <td class="contact-message-copy"><strong>{{ $contactMessage->subject }}</strong><p>{{ $contactMessage->message }}</p></td>
                   <td><span class="registration-status {{ $contactMessage->status }}">{{ \Illuminate\Support\Str::headline($contactMessage->status) }}</span></td>
-                  <td class="category-date">{{ $contactMessage->created_at->format('M j, Y, g:i A') }}</td>
+                  <td class="category-date">{{ $contactMessage->created_at?->format('M j, Y, g:i A') }}</td>
                   <td>
-                    <form class="contact-status-form" method="POST" action="{{ route('admin.contact-messages.status', $contactMessage) }}">
+                    <form class="contact-status-form" method="POST" action="{{ route($contactMessage->source === 'client' ? 'admin.enquiries.status' : 'admin.contact-messages.status', $contactMessage->id) }}">
                       @csrf
                       @method('PATCH')
-                      <label class="sr-only" for="contact-status-{{ $contactMessage->id }}">Update status for {{ $contactMessage->name }}</label>
-                      <select id="contact-status-{{ $contactMessage->id }}" name="status">
+                      <label class="sr-only" for="contact-status-{{ $contactMessage->source }}-{{ $contactMessage->id }}">Update status for {{ $contactMessage->name }}</label>
+                      <select id="contact-status-{{ $contactMessage->source }}-{{ $contactMessage->id }}" name="status">
                         @foreach ($statuses as $status)
                           <option value="{{ $status }}" @selected($contactMessage->status === $status)>{{ \Illuminate\Support\Str::headline($status) }}</option>
                         @endforeach
@@ -102,7 +111,7 @@
                   </td>
                 </tr>
               @empty
-                <tr><td class="registration-empty" colspan="5">No contact messages found.</td></tr>
+                <tr><td class="registration-empty" colspan="6">No contact messages found.</td></tr>
               @endforelse
             </tbody>
           </table>
@@ -134,7 +143,8 @@
   .registration-status.new { color: #8b6932; background: #f8f1e3; }
   .registration-status.contacted { color: #526d83; background: #eaf0f4; }
   .registration-status.resolved { color: #47704f; background: #edf4eb; }
-  .contact-message-copy { min-width: 260px; max-width: 520px; white-space: normal !important; }
+  .contact-source { min-width: 145px; max-width: 220px; white-space: normal !important; overflow-wrap: anywhere; }
+  .contact-message-copy { min-width: 180px; max-width: 520px; white-space: normal !important; overflow-wrap: anywhere; }
   .contact-message-copy p { margin: 5px 0 0; color: #717c73; font-size: 10px; line-height: 1.6; white-space: pre-line; }
   .registration-empty { padding: 35px !important; color: var(--muted); text-align: center; }
   .registration-pagination { padding: 16px 20px; }

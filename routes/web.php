@@ -84,6 +84,8 @@ Route::prefix('review')->name('public.reviews.')->controller(UserReviewControlle
 
 Route::middleware(['auth:admin'])->group(function () {
     Route::get('admin/enquiries', [EnquiryController::class, 'adminIndex'])->name('admin.enquiries.index');
+    Route::patch('admin/enquiries/{enquiry}/status', [ContactMessageController::class, 'updateEnquiryStatus'])
+        ->whereNumber('enquiry')->name('admin.enquiries.status');
     Route::post('admin/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('admin/contact-messages', [ContactMessageController::class, 'index'])
         ->name('admin.contact-messages.index');

@@ -9,7 +9,9 @@ class ContactController extends Controller
 {
     public function store(StoreEnquiryRequest $request)
     {
-        $request->user()->enquiries()->create($request->validated());
+        $enquiry = $request->user()->enquiries()->make($request->validated());
+        $enquiry->source_domain = $request->attributes->get('verified_domain');
+        $enquiry->save();
 
         return response()->json([
             'error' => false,

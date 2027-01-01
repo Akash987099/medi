@@ -52,6 +52,7 @@ class CheckClientApiKey
 
         $request->setUserResolver(static fn (?string $guard = null): User => $client);
         $request->attributes->set('client', $client);
+        $request->attributes->set('verified_domain', strtolower(rtrim($originHost, '.')));
 
         return $next($request);
     }

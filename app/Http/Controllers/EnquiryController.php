@@ -32,7 +32,8 @@ class EnquiryController extends Controller
                     ->orWhere('message', 'like', $term);
 
                 if ($isAdmin) {
-                    $match->orWhereHas('user', fn ($owner) => $owner->where('name', 'like', $term));
+                    $match->orWhere('source_domain', 'like', $term)
+                        ->orWhereHas('user', fn ($owner) => $owner->where('name', 'like', $term));
                 }
             });
         }
