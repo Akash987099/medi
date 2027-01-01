@@ -34,19 +34,20 @@ class ServicesApiTest extends TestCase
 
         $title = 'GI & Hepatobiliary Cancers';
         $url = '/service/gi-hepatobiliary-cancers';
-        $first = $user->services()->create(['title' => $title, 'content' => 'First']);
+        $image = '148/example.webp';
+        $first = $user->services()->create(['title' => $title, 'content' => 'First', 'image_path' => $image]);
         $user->services()->create(['title' => $title, 'content' => 'Second']);
         $user->services()->create(['title' => 'Hidden', 'is_active' => false]);
 
         $this->getJson('/api/services')->assertOk()->assertExactJson([
             'error' => false, 'data' => [
-                ['title' => $title, 'url' => $url],
-                ['title' => $title, 'url' => $url.'-2'],
+                ['title' => $title, 'url' => $url, 'content' => 'First', 'image_path' => $image],
+                ['title' => $title, 'url' => $url.'-2', 'content' => 'Second', 'image_path' => null],
             ],
         ]);
         $this->getJson('/api'.$url)->assertOk()->assertExactJson([
             'error' => false, 'data' => [
-                'title' => $title, 'url' => $url, 'content' => 'First', 'image_path' => null,
+                'title' => $title, 'url' => $url, 'content' => 'First', 'image_path' => $image,
             ],
         ]);
         $this->getJson('/api'.$url.'-2')->assertOk()->assertJsonPath('data.content', 'Second');
