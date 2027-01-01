@@ -7,6 +7,7 @@ use App\Http\Controllers\API\AboutController;
 use App\Http\Controllers\API\ServicesController;
 use App\Http\Controllers\API\VideoController;
 use App\Http\Controllers\API\BlogController;
+use App\Http\Controllers\API\SliderController;
 use App\Http\Controllers\CommonController;
 /*
 |--------------------------------------------------------------------------
