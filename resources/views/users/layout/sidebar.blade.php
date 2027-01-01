@@ -15,9 +15,10 @@
       <a href="{{ route('user.ai-studio.index') }}" class="sidebar-link ai-agent-link {{ request()->routeIs('user.ai-studio.*') ? 'active' : '' }}">
         <span class="ai-agent-icon"><i class="fas fa-robot"></i></span><span class="ai-agent-copy"><strong>AI Agent</strong><small>Chat &amp; image tools</small></span><span class="nav-count">AI</span>
       </a>
-      @php($practiceOpen = request()->routeIs('user.doctors.*','user.patients.*','user.staff.*','user.roles.*','user.appointments.*','user.reviews.*'))
+      @php($practiceOpen = request()->routeIs('user.doctors.*','user.patients.*','user.staff.*','user.roles.*','user.appointments.*','user.reviews.*','user.enquiries.*'))
       <button class="sidebar-link sidebar-toggle {{ $practiceOpen ? 'active' : '' }}" type="button" aria-expanded="{{ $practiceOpen ? 'true' : 'false' }}" aria-controls="practice-menu"><i class="fas fa-briefcase-medical"></i><span>Practice Management</span><i class="fas fa-chevron-down submenu-chevron"></i></button>
       <div class="sidebar-submenu" id="practice-menu" @unless($practiceOpen) hidden @endunless>
+        <a href="{{ route('user.enquiries.index') }}" class="sidebar-submenu-link {{ request()->routeIs('user.enquiries.*') ? 'active' : '' }}"><span class="submenu-dot"></span>Website Enquiries</a>
         @if ($user->role === 1)<a href="{{ route('user.doctors.index') }}" class="sidebar-submenu-link {{ request()->routeIs('user.doctors.*') ? 'active' : '' }}"><span class="submenu-dot"></span>Doctors</a>@endif
         @if ($user->role === 2)<a href="{{ route('user.patients.index') }}" class="sidebar-submenu-link {{ request()->routeIs('user.patients.*') ? 'active' : '' }}"><span class="submenu-dot"></span>Patients</a>@endif
         <a href="{{ route('user.appointments.index') }}" class="sidebar-submenu-link {{ request()->routeIs('user.appointments.*') ? 'active' : '' }}"><span class="submenu-dot"></span>Appointments</a>

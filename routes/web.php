@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminCarePartnerRegistrationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CarePartnerRegistrationController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\HospitalController;
 use App\Http\Controllers\HomeController;
@@ -82,6 +83,7 @@ Route::prefix('review')->name('public.reviews.')->controller(UserReviewControlle
 });
 
 Route::middleware(['auth:admin'])->group(function () {
+    Route::get('admin/enquiries', [EnquiryController::class, 'adminIndex'])->name('admin.enquiries.index');
     Route::post('admin/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('admin/contact-messages', [ContactMessageController::class, 'index'])
         ->name('admin.contact-messages.index');
@@ -151,6 +153,7 @@ Route::middleware(['auth:admin'])->group(function () {
 
 
 Route::prefix('user')->middleware(['auth:user'])->group(function () {
+    Route::get('enquiries', [EnquiryController::class, 'userIndex'])->name('user.enquiries.index');
     Route::post('logout', [LoginController::class, 'userLogout'])->name('user.logout');
 
     Route::controller(UserController::class)->group(function () {

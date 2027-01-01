@@ -51,6 +51,9 @@
       <a href="{{ route('admin.contact-messages.index') }}" class="sidebar-link {{ request()->routeIs('admin.contact-messages.*') ? 'active' : '' }}">
         <i class="far fa-envelope"></i><span>Contact messages</span>
       </a>
+      <a href="{{ route('admin.enquiries.index') }}" class="sidebar-link {{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}">
+        <i class="fas fa-inbox"></i><span>Website Enquiries</span>
+      </a>
     </nav>
 
     <div class="sidebar-spacer"></div>
